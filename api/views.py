@@ -1,9 +1,19 @@
 from django.contrib.auth import authenticate
-from rest_framework import generics, status
+from rest_framework import generics, status, viewsets
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.authtoken.models import Token
-from .serializers import UserSerializer, RegisterSerializer
+from .models import Patient
+from .serializers import UserSerializer, RegisterSerializer, PatientSerializer
+
+class PatientViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows patients to be viewed or edited.
+    """
+    queryset = Patient.objects.all().order_by('-created_at')
+    serializer_class = PatientSerializer
+    permission_classes = [IsAuthenticated]
 
 class RegisterView(generics.GenericAPIView):
     serializer_class = RegisterSerializer

@@ -1,10 +1,16 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
-import HomePage from './pages/HomePage';
+
+import MainLayout from './components/MainLayout';
+import PrivateRoute from './components/PrivateRoute';
+import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
-import PrivateRoute from './components/PrivateRoute';
+import PatientListPage from './pages/PatientListPage';
+import AddPatientPage from './pages/AddPatientPage';
+import PatientDetailPage from './pages/PatientDetailPage';
+
 import './App.css';
 
 function App() {
@@ -13,10 +19,14 @@ function App() {
   return (
     <div className="App">
       <Routes>
-        {/* PrivateRoute will protect all routes within its element */}
-        <Route path="/" element={<PrivateRoute />}>
-          <Route path="/" element={<HomePage />} />
-          {/* Add other private routes here, e.g., /patients */}
+        {/* Private Routes */}
+        <Route element={<PrivateRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<PatientListPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/patients/new" element={<AddPatientPage />} />
+            <Route path="/patients/:id" element={<PatientDetailPage />} />
+          </Route>
         </Route>
 
         {/* Public routes */}
@@ -28,8 +38,6 @@ function App() {
           path="/register"
           element={token ? <Navigate to="/" /> : <RegisterPage />}
         />
-
-        {/* Add a 404 Not Found route later if needed */}
       </Routes>
     </div>
   );
